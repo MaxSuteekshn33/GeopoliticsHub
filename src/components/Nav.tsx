@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Home, BookOpen, Landmark, Newspaper, Search, Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-const NAV_LINKS: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
+const NAV_LINKS: { label: string; href?: string; children?: { label: string; href: string }[] }[] = [
   { label: "Home", href: "/" },
   {
     label: "Learn",
@@ -21,7 +21,6 @@ const NAV_LINKS: { label: string; href: string; children?: { label: string; href
   },
   {
     label: "India",
-    href: "/india",
     children: [
       { label: "India's Trade", href: "/trade" },
       { label: "Strategic Initiatives", href: "/initiatives" },
@@ -30,7 +29,6 @@ const NAV_LINKS: { label: string; href: string; children?: { label: string; href
   },
   { label: "News", href: "/news" },
   { label: "MBA Mode", href: "/mba-mode" },
-  { label: "About", href: "/about" },
 ];
 
 export function Nav() {
@@ -52,16 +50,22 @@ export function Nav() {
 
           <nav className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) => (
-              <div key={link.href} className="group relative">
-                <Link
-                  href={link.href}
-                  className={cn(
-                    "rounded-md px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-accent-soft hover:text-accent",
-                    pathname === link.href && "text-accent"
-                  )}
-                >
-                  {link.label}
-                </Link>
+              <div key={link.label} className="group relative">
+                {link.href ? (
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "rounded-md px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-accent-soft hover:text-accent",
+                      pathname === link.href && "text-accent"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <span className="cursor-default select-none rounded-md px-3 py-2 text-sm font-medium text-foreground/80">
+                    {link.label}
+                  </span>
+                )}
                 {link.children && (
                   <div className="invisible absolute left-0 top-full z-40 w-56 rounded-xl border border-border bg-surface p-1.5 opacity-0 shadow-lg transition-all group-hover:visible group-hover:opacity-100">
                     {link.children.map((child) => (
@@ -105,16 +109,32 @@ export function Nav() {
 
         {mobileOpen && (
           <div className="border-t border-border bg-surface px-4 py-3 lg:hidden">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-md px-2 py-2.5 text-sm font-medium text-foreground/80 hover:text-accent"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) =>
+              link.href ? (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block rounded-md px-2 py-2.5 text-sm font-medium text-foreground/80 hover:text-accent"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <div key={link.label} className="py-1">
+                  <p className="px-2 py-2 text-sm font-medium text-foreground/50">{link.label}</p>
+                  {link.children?.map((child) => (
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="block rounded-md px-4 py-2 text-sm font-medium text-foreground/80 hover:text-accent"
+                    >
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              )
+            )}
           </div>
         )}
       </header>

@@ -3,8 +3,9 @@ import { tradeAgreements } from "@/data/tradeAgreements";
 import { organisations } from "@/data/organisations";
 import { initiatives } from "@/data/initiatives";
 import { sdgs } from "@/data/sdgs";
+import { countryGroups } from "@/data/countries";
 
-export type SearchResultType = "Term" | "Trade Agreement" | "Organisation" | "Initiative" | "SDG";
+export type SearchResultType = "Term" | "Trade Agreement" | "Organisation" | "Initiative" | "SDG" | "Country";
 
 export interface SearchResult {
   type: SearchResultType;
@@ -61,6 +62,17 @@ function buildIndex(): SearchResult[] {
       title: `SDG ${s.number}: ${s.name}`,
       subtitle: s.simpleExplanation,
     });
+  }
+  for (const g of countryGroups) {
+    for (const c of g.countries) {
+      index.push({
+        type: "Country",
+        slug: c.slug,
+        href: `/india/${c.slug}`,
+        title: c.name,
+        subtitle: c.indiaRelationship,
+      });
+    }
   }
 
   return index;

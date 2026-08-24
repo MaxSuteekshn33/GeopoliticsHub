@@ -37,7 +37,7 @@ export default function HomePage() {
       <section className="border-b border-border bg-surface">
         <div className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            Learn · Trade · News · MBA Prep
+            Learn · Trade · News
           </p>
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl">
             GEOPOLITICS, SIMPLIFIED.
@@ -221,6 +221,18 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+          <a
+            href="https://worldpulse-dashboard-gov9.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 flex items-center justify-between rounded-2xl border border-border bg-background p-5 hover:border-accent"
+          >
+            <div>
+              <p className="text-sm font-semibold text-foreground">Open the live News Tracker</p>
+              <p className="mt-1 text-xs text-muted">Real-time global news map with country-by-country coverage.</p>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-accent" />
+          </a>
         </div>
       </section>
 

@@ -16,6 +16,17 @@ export default function NewsPage() {
         description="Stories that connect current affairs back to the concepts behind them — every story links to the terms you need to understand it."
       />
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+        <a
+          href="https://worldpulse-dashboard-gov9.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mb-8 flex items-center justify-between rounded-2xl border border-border bg-surface p-5 hover:border-accent"
+        >
+          <div>
+            <p className="text-sm font-semibold text-foreground">Open the live News Tracker ↗</p>
+            <p className="mt-1 text-xs text-muted">Real-time global news map with country-by-country coverage.</p>
+          </div>
+        </a>
         <NewsExplorer />
       </div>
     </div>
