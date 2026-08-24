@@ -1,0 +1,253 @@
+import { CountryProfile } from "@/lib/types";
+
+export const countryGroups: { region: string; countries: CountryProfile[] }[] = [
+  {
+    region: "Neighbourhood",
+    countries: [
+      {
+        slug: "pakistan",
+        name: "Pakistan",
+        region: "Neighbourhood",
+        indiaRelationship: "Frozen formal trade and diplomatic ties since 2019; MFN status revoked after the Pulwama attack; SAARC summitry effectively suspended.",
+        keyIssues: ["Cross-border terrorism", "Kashmir dispute", "Indus Waters Treaty tensions"],
+        relatedAgreements: ["india-safta"],
+      },
+      {
+        slug: "china",
+        name: "China",
+        region: "Neighbourhood",
+        indiaRelationship: "Large and growing trade deficit alongside unresolved border tensions since the 2020 Galwan clash; India has restricted Chinese investment and apps on security grounds.",
+        keyIssues: ["Border/LAC standoff", "Trade deficit", "String-of-Pearls influence in South Asia", "Tech and app restrictions"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "bangladesh",
+        name: "Bangladesh",
+        region: "Neighbourhood",
+        indiaRelationship: "One of India's largest South Asian trading partners with deep connectivity and energy cooperation, alongside periodic political sensitivities.",
+        keyIssues: ["Connectivity and transit", "River water sharing", "Border management"],
+        relatedAgreements: ["india-safta"],
+      },
+      {
+        slug: "nepal",
+        name: "Nepal",
+        region: "Neighbourhood",
+        indiaRelationship: "Landlocked and trade/transit-dependent on India under a long-standing treaty framework, while periodically balancing ties with China.",
+        keyIssues: ["Transit dependency", "Border demarcation disputes", "Hydropower cooperation"],
+        relatedAgreements: ["india-nepal-treaty-of-trade"],
+      },
+      {
+        slug: "bhutan",
+        name: "Bhutan",
+        region: "Neighbourhood",
+        indiaRelationship: "India's closest Himalayan partner, with deep hydropower and security cooperation and a duty-free trade regime.",
+        keyIssues: ["Doklam plateau security", "Hydropower cooperation", "Buffer-state dynamics with China"],
+        relatedAgreements: ["india-bhutan-trade-agreement"],
+      },
+      {
+        slug: "sri-lanka",
+        name: "Sri Lanka",
+        region: "Neighbourhood",
+        indiaRelationship: "Long-standing FTA and close economic ties; India provided major financial support during Sri Lanka's 2022 economic crisis, partly to counter growing Chinese influence.",
+        keyIssues: ["Port and infrastructure competition with China", "Debt-crisis support", "Fisheries disputes"],
+        relatedAgreements: ["india-sri-lanka-fta"],
+      },
+      {
+        slug: "myanmar",
+        name: "Myanmar",
+        region: "Neighbourhood",
+        indiaRelationship: "A key Act East land bridge to Southeast Asia, complicated by post-2021 political instability following the military coup.",
+        keyIssues: ["Border security and insurgency spillover", "Act East connectivity projects", "Political instability"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "maldives",
+        name: "Maldives",
+        region: "Neighbourhood",
+        indiaRelationship: "A key Indian Ocean security partner, with ties tested in recent years by domestic Maldivian politics favouring closer China ties.",
+        keyIssues: ["Indian Ocean maritime security", "'India Out' political sentiment", "Infrastructure competition with China"],
+        relatedAgreements: [],
+      },
+    ],
+  },
+  {
+    region: "Indo-Pacific",
+    countries: [
+      {
+        slug: "usa",
+        name: "United States",
+        region: "Indo-Pacific",
+        indiaRelationship: "India's largest trading partner and a deepening 'Comprehensive Global Strategic Partnership' spanning defence, technology and the Quad.",
+        keyIssues: ["Quad cooperation", "Defence technology transfer", "H-1B visa policy", "Trade friction on tariffs"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "japan",
+        name: "Japan",
+        region: "Indo-Pacific",
+        indiaRelationship: "A Special Strategic and Global Partnership combining a CEPA, major infrastructure financing, and close Quad/Indo-Pacific coordination.",
+        keyIssues: ["Infrastructure financing", "Quad cooperation", "Defence technology cooperation"],
+        relatedAgreements: ["india-japan-cepa"],
+      },
+      {
+        slug: "australia",
+        name: "Australia",
+        region: "Indo-Pacific",
+        indiaRelationship: "A fast-growing partnership anchored by the ECTA trade deal, Quad membership, and critical-minerals cooperation.",
+        keyIssues: ["Critical minerals supply", "Quad cooperation", "Education and student mobility"],
+        relatedAgreements: ["india-australia-ecta"],
+      },
+      {
+        slug: "asean-relations",
+        name: "ASEAN",
+        region: "Indo-Pacific",
+        indiaRelationship: "The cornerstone of India's Act East Policy, anchored by the India-ASEAN FTA and deepening maritime/connectivity cooperation.",
+        keyIssues: ["Trade deficit under review", "South China Sea freedom of navigation", "Connectivity projects"],
+        relatedAgreements: ["india-asean-fta"],
+      },
+      {
+        slug: "quad-relations",
+        name: "QUAD Partners",
+        region: "Indo-Pacific",
+        indiaRelationship: "India's central minilateral platform (with the US, Japan, Australia) for balancing China's influence across the Indo-Pacific.",
+        keyIssues: ["Maritime security", "Critical minerals and supply chains", "Technology cooperation"],
+        relatedAgreements: [],
+      },
+    ],
+  },
+  {
+    region: "West Asia",
+    countries: [
+      {
+        slug: "uae",
+        name: "United Arab Emirates",
+        region: "West Asia",
+        indiaRelationship: "A CEPA-anchored strategic and economic partnership; UAE is a key hub for Indian trade, remittances and the I2U2/IMEC frameworks.",
+        keyIssues: ["Energy imports", "Remittances from Indian diaspora", "IMEC connectivity"],
+        relatedAgreements: ["india-uae-cepa"],
+      },
+      {
+        slug: "saudi-arabia",
+        name: "Saudi Arabia",
+        region: "West Asia",
+        indiaRelationship: "A top crude-oil supplier and growing investment partner, with a large Indian expatriate workforce and rising strategic cooperation.",
+        keyIssues: ["Crude oil imports", "Investment partnership", "Worker welfare and remittances"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "israel",
+        name: "Israel",
+        region: "West Asia",
+        indiaRelationship: "A close defence-technology and agriculture partnership, and a member of the I2U2 minilateral grouping with India, the US and UAE.",
+        keyIssues: ["Defence technology cooperation", "I2U2 grouping", "Regional conflict spillover risk"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "iran",
+        name: "Iran",
+        region: "West Asia",
+        indiaRelationship: "A complex relationship balancing India's Chabahar Port investment and INSTC connectivity interests against Western sanctions pressure.",
+        keyIssues: ["Chabahar Port and INSTC connectivity", "Sanctions balancing", "Energy imports (historically significant, now reduced)"],
+        relatedAgreements: ["insts"],
+      },
+      {
+        slug: "gcc-relations",
+        name: "Gulf Cooperation Council",
+        region: "West Asia",
+        indiaRelationship: "India's largest source of energy imports and remittances collectively, with an FTA under negotiation to build on the UAE CEPA template.",
+        keyIssues: ["Energy security", "India-GCC FTA negotiations", "Diaspora welfare"],
+        relatedAgreements: ["india-gcc-fta"],
+      },
+    ],
+  },
+  {
+    region: "Europe",
+    countries: [
+      {
+        slug: "eu-relations",
+        name: "European Union",
+        region: "Europe",
+        indiaRelationship: "A major collective trading partner with a long-pending FTA under negotiation, alongside growing technology and connectivity cooperation.",
+        keyIssues: ["FTA negotiations", "Carbon Border Adjustment Mechanism (CBAM)", "Data and digital-trade rules"],
+        relatedAgreements: ["india-eu-fta"],
+      },
+      {
+        slug: "uk",
+        name: "United Kingdom",
+        region: "Europe",
+        indiaRelationship: "A newly signed CETA trade agreement alongside a long-standing Commonwealth relationship and a large Indian diaspora.",
+        keyIssues: ["CETA implementation", "Investment treaty track", "Professional mobility"],
+        relatedAgreements: ["india-uk-fta"],
+      },
+      {
+        slug: "france",
+        name: "France",
+        region: "Europe",
+        indiaRelationship: "A long-standing strategic partner in defence (Rafale jets, submarines) and co-founder with India of the International Solar Alliance.",
+        keyIssues: ["Defence procurement", "Nuclear energy cooperation", "Indo-Pacific coordination"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "germany",
+        name: "Germany",
+        region: "Europe",
+        indiaRelationship: "A leading European trade and technology partner, with growing skilled-migration and green-energy cooperation.",
+        keyIssues: ["Skilled migration agreements", "Green energy and technology transfer", "EU FTA linkage"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "russia",
+        name: "Russia",
+        region: "Europe",
+        indiaRelationship: "A decades-old defence-supply relationship, now also a major discounted-oil supplier since 2022 Western sanctions, tested by India's deepening US ties.",
+        keyIssues: ["Discounted crude oil imports", "Defence equipment dependency", "Balancing with Quad/Western ties"],
+        relatedAgreements: [],
+      },
+    ],
+  },
+  {
+    region: "Global South",
+    countries: [
+      {
+        slug: "africa",
+        name: "Africa",
+        region: "Global South",
+        indiaRelationship: "A growing development-partnership focus (lines of credit, capacity building) and a priority in India's Global South leadership push.",
+        keyIssues: ["Lines of credit and development finance", "AfCFTA-linked trade potential", "Competition with China's Belt and Road"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "latin-america",
+        name: "Latin America",
+        region: "Global South",
+        indiaRelationship: "A modestly developed but growing trade relationship anchored by PTAs with MERCOSUR and Chile, with room to deepen further.",
+        keyIssues: ["Critical minerals sourcing (lithium, copper)", "PTA expansion potential", "Agricultural trade"],
+        relatedAgreements: ["india-mercosur-pta", "india-chile-pta"],
+      },
+      {
+        slug: "caribbean",
+        name: "Caribbean",
+        region: "Global South",
+        indiaRelationship: "Engagement mainly through Commonwealth ties, development assistance, and India's Global South diplomatic outreach.",
+        keyIssues: ["Climate vulnerability and climate finance", "Development assistance", "Diaspora ties"],
+        relatedAgreements: [],
+      },
+      {
+        slug: "pacific-islands",
+        name: "Pacific Island Countries",
+        region: "Global South",
+        indiaRelationship: "Engaged through the India-led Forum for India-Pacific Islands Cooperation (FIPIC), focused on climate resilience and development support.",
+        keyIssues: ["Climate vulnerability", "Maritime and fisheries cooperation", "Development assistance"],
+        relatedAgreements: [],
+      },
+    ],
+  },
+];
+
+export function getCountryBySlug(slug: string): CountryProfile | undefined {
+  for (const group of countryGroups) {
+    const found = group.countries.find((c) => c.slug === slug);
+    if (found) return found;
+  }
+  return undefined;
+}
