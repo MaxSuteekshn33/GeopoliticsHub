@@ -11,12 +11,26 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://geopolitics-hub.vercel.app"),
   title: {
     default: "GeopoliticsHub — Geopolitics, Simplified",
     template: "%s | GeopoliticsHub",
   },
   description:
     "Understand the terms, trade agreements, organisations and events shaping the world — a geopolitics dictionary, India trade database, news intelligence and MBA placement prep platform in one place.",
+  openGraph: {
+    title: "GeopoliticsHub — Geopolitics, Simplified",
+    description:
+      "Understand the terms, trade agreements, organisations and events shaping the world.",
+    siteName: "GeopoliticsHub",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GeopoliticsHub — Geopolitics, Simplified",
+    description:
+      "Understand the terms, trade agreements, organisations and events shaping the world.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
