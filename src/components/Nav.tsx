@@ -29,6 +29,7 @@ const NAV_LINKS: { label: string; href?: string; children?: { label: string; hre
   },
   { label: "News", href: "/news" },
   { label: "MBA Mode", href: "/mba-mode" },
+  { label: "About", href: "/about" },
 ];
 
 export function Nav() {

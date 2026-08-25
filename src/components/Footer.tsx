@@ -46,6 +46,7 @@ export function Footer() {
               { label: "GD Prep", href: "/mba-mode?mode=GD+Prep" },
               { label: "PI Prep", href: "/mba-mode?mode=PI+Prep" },
               { label: "Business Awareness", href: "/mba-mode?mode=Business+Awareness" },
+              { label: "About", href: "/about" },
             ]}
           />
         </div>
