@@ -3,6 +3,8 @@ import type { ComponentType } from "react";
 import { ArrowRight, BookOpen, Landmark, Globe2, Newspaper } from "lucide-react";
 import { SearchBar } from "@/components/SearchBar";
 import { StatusBadge } from "@/components/StatusBadge";
+import { CoverflowCarousel } from "@/components/ui/coverflow-carousel";
+import Globe from "@/components/ui/globe";
 import { terms } from "@/data/terms";
 import { tradeAgreements } from "@/data/tradeAgreements";
 import { organisations } from "@/data/organisations";
@@ -10,6 +12,7 @@ import { initiatives } from "@/data/initiatives";
 import { news } from "@/data/news";
 import { mbaTopics } from "@/data/mbaTopics";
 import { countryGroups } from "@/data/countries";
+import { homeHighlights } from "@/data/homeHighlights";
 
 const START_HERE_STEPS = [
   { step: 1, label: "Understand basic geopolitical terms", href: "/learn" },
@@ -34,8 +37,14 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6">
+      <section className="relative overflow-hidden border-b border-border bg-surface">
+        <div
+          className="pointer-events-none absolute -right-16 -top-16 opacity-[0.18] sm:-right-10 sm:top-1/2 sm:-translate-y-1/2 sm:opacity-25"
+          aria-hidden="true"
+        >
+          <Globe size="340px" />
+        </div>
+        <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Learn · Trade · News
           </p>
@@ -64,6 +73,20 @@ export default function HomePage() {
               Explore Today&apos;s Geopolitics
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Highlights */}
+      <section className="overflow-hidden bg-background py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            eyebrow="Around the World"
+            title="This Week's Highlights"
+            description="A mix of countries, alliances, initiatives and news shaping India's world right now — drag or use the arrow keys to browse."
+          />
+        </div>
+        <div className="mt-8">
+          <CoverflowCarousel slides={homeHighlights} showCaption showNavigation />
         </div>
       </section>
 
