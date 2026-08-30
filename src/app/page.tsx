@@ -62,7 +62,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/learn"
-              className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
+              className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink hover:opacity-90"
             >
               Start Learning
             </Link>

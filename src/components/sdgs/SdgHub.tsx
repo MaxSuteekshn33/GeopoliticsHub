@@ -5,10 +5,13 @@ import { ChevronDown } from "lucide-react";
 import { sdgs } from "@/data/sdgs";
 import { RelatedInitiatives } from "@/components/RelatedInitiatives";
 import { cn } from "@/lib/cn";
+import { CoverflowCarousel } from "@/components/ui/coverflow-carousel";
+import { allSdgSlides } from "@/lib/cardSlides";
 
 export function SdgHub() {
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<number | null>(null);
+  const slides = useMemo(() => allSdgSlides(), []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -20,7 +23,14 @@ export function SdgHub() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-xs font-semibold uppercase tracking-widest text-muted">
+        Swipe through all {slides.length} goals — tap a card to jump to it
+      </p>
+      <div className="mt-4">
+        <CoverflowCarousel slides={slides} showCaption showNavigation />
+      </div>
+
+      <div className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -40,7 +50,7 @@ export function SdgHub() {
                 className="flex w-full items-start justify-between gap-3 text-left"
               >
                 <div className="flex items-start gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-ink">
                     {s.number}
                   </span>
                   <div>

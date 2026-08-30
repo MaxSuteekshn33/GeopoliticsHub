@@ -2,36 +2,40 @@
 @import "tw-animate-css";
 
 :root {
-  --background: #f7f5f0;
-  --surface: #ffffff;
-  --foreground: #14181f;
-  --muted: #5a6472;
-  --border: #dcd7cc;
-  --accent: #29456e;
-  --accent-soft: #e7edf5;
-  --alert: #b5432b;
-  --alert-soft: #f6e5e0;
-  --gold: #a37d2c;
-  --gold-soft: #f1e8d5;
+  --background: #0a0b0a;
+  --surface: #141513;
+  --surface-raised: #191b18;
+  --foreground: #e9e7e0;
+  --muted: #8b9086;
+  --border: #26281f;
+  --accent: #92b57e;
+  --accent-soft: #182016;
+  --accent-ink: #0a0f08;
+  --alert: #dd8a63;
+  --alert-soft: #241a13;
+  --gold: #d1a75c;
+  --gold-soft: #221c10;
 
-  --status-inforce: #2f6f4e;
-  --status-inforce-bg: #e4efe8;
-  --status-negotiation: #a37d2c;
-  --status-negotiation-bg: #f1e8d5;
-  --status-signed: #29456e;
-  --status-signed-bg: #e7edf5;
-  --status-proposed: #5a6472;
-  --status-proposed-bg: #ececea;
+  --status-inforce: #83b26f;
+  --status-inforce-bg: #142016;
+  --status-negotiation: #d1a75c;
+  --status-negotiation-bg: #221c10;
+  --status-signed: #7fa3c4;
+  --status-signed-bg: #131b22;
+  --status-proposed: #8b9086;
+  --status-proposed-bg: #1a1b18;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
   --color-alert: var(--alert);
   --color-alert-soft: var(--alert-soft);
   --color-gold: var(--gold);
@@ -40,7 +44,9 @@
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(146, 181, 126, 0.06), transparent),
+    var(--background);
   color: var(--foreground);
 }
 

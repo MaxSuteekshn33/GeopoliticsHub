@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { countryGroups } from "@/data/countries";
+import { CoverflowCarousel } from "@/components/ui/coverflow-carousel";
+import { allCountrySlides } from "@/lib/cardSlides";
 
 export function CountriesExplorer() {
   const [query, setQuery] = useState("");
+  const slides = useMemo(() => allCountrySlides(), []);
 
   const filteredGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -25,7 +28,14 @@ export function CountriesExplorer() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-xs font-semibold uppercase tracking-widest text-muted">
+        Swipe through all {slides.length} relationships — tap a card to open its profile
+      </p>
+      <div className="mt-4">
+        <CoverflowCarousel slides={slides} showCaption showNavigation />
+      </div>
+
+      <div className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}

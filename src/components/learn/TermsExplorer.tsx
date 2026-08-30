@@ -72,7 +72,7 @@ function FilterChip({ label, active, onClick }: { label: string; active: boolean
       onClick={onClick}
       className={cn(
         "rounded-full border px-3.5 py-1.5 text-xs font-medium",
-        active ? "border-accent bg-accent text-white" : "border-border bg-surface text-foreground/80 hover:border-accent hover:text-accent"
+        active ? "border-accent bg-accent text-accent-ink" : "border-border bg-surface text-foreground/80 hover:border-accent hover:text-accent"
       )}
     >
       {label}

@@ -23,7 +23,7 @@ export function MbaModeExplorer() {
             onClick={() => setMode(m)}
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-medium",
-              mode === m ? "border-accent bg-accent text-white" : "border-border bg-surface text-foreground/80 hover:border-accent hover:text-accent"
+              mode === m ? "border-accent bg-accent text-accent-ink" : "border-border bg-surface text-foreground/80 hover:border-accent hover:text-accent"
             )}
           >
             {m}

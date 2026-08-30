@@ -6,6 +6,8 @@ import { tradeAgreements } from "@/data/tradeAgreements";
 import { AgreementStatus, AgreementType } from "@/lib/types";
 import { StatusBadge } from "@/components/StatusBadge";
 import { cn } from "@/lib/cn";
+import { CoverflowCarousel } from "@/components/ui/coverflow-carousel";
+import { allAgreementSlides } from "@/lib/cardSlides";
 
 const TYPES: AgreementType[] = ["FTA", "PTA", "CEPA", "CECA", "CECPA", "ECTA", "TEPA", "Regional Agreement"];
 const STATUSES: AgreementStatus[] = ["In Force", "Signed", "Under Negotiation", "Proposed"];
@@ -14,6 +16,7 @@ export function TradeExplorer() {
   const [type, setType] = useState<AgreementType | "All">("All");
   const [status, setStatus] = useState<AgreementStatus | "All">("All");
   const [query, setQuery] = useState("");
+  const slides = useMemo(() => allAgreementSlides(), []);
 
   const filtered = useMemo(() => {
     return tradeAgreements.filter((a) => {
@@ -28,7 +31,14 @@ export function TradeExplorer() {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-xs font-semibold uppercase tracking-widest text-muted">
+        Swipe through all {slides.length} agreements — tap a card to open its profile
+      </p>
+      <div className="mt-4">
+        <CoverflowCarousel slides={slides} showCaption showNavigation />
+      </div>
+
+      <div className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -93,7 +103,7 @@ function FilterChip({ label, active, onClick }: { label: string; active: boolean
       onClick={onClick}
       className={cn(
         "rounded-full border px-3.5 py-1.5 text-xs font-medium",
-        active ? "border-accent bg-accent text-white" : "border-border bg-surface text-foreground/80 hover:border-accent hover:text-accent"
+        active ? "border-accent bg-accent text-accent-ink" : "border-border bg-surface text-foreground/80 hover:border-accent hover:text-accent"
       )}
     >
       {label}

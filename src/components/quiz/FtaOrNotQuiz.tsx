@@ -52,7 +52,7 @@ export function FtaOrNotQuiz() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
             onClick={restart}
-            className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+            className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:opacity-90"
           >
             Retake Quiz
           </button>
@@ -118,7 +118,7 @@ export function FtaOrNotQuiz() {
         {revealed && (
           <button
             onClick={next}
-            className="mt-4 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+            className="mt-4 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:opacity-90"
           >
             {isLast ? "See Results" : "Next Question →"}
           </button>

@@ -66,7 +66,7 @@ export function SearchBar({
         {query && (
           <button
             type="submit"
-            className="shrink-0 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+            className="shrink-0 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-ink hover:opacity-90"
           >
             Search
           </button>

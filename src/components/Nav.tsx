@@ -41,7 +41,7 @@ export function Nav() {
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-sm font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-sm font-bold text-accent-ink">
               G
             </span>
             <span className="text-base font-semibold tracking-tight text-foreground">
@@ -94,7 +94,7 @@ export function Nav() {
             </Link>
             <Link
               href="/learn"
-              className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 sm:block"
+              className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink hover:opacity-90 sm:block"
             >
               Start Learning
             </Link>

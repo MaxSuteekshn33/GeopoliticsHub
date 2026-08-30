@@ -94,7 +94,7 @@ export default function AboutPage() {
         <div className="mt-8 space-y-6">
           {REASONS.map((r) => (
             <div key={r.step} className="flex gap-4 rounded-2xl border border-border bg-surface p-6">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-ink">
                 {r.step}
               </span>
               <div>
@@ -208,7 +208,7 @@ export default function AboutPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/learn"
-              className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
+              className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink hover:opacity-90"
             >
               Explore GeopoliticsHub
             </Link>

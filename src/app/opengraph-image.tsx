@@ -14,7 +14,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f7f5f0",
+          background: "#0a0b0a",
           fontFamily: "sans-serif",
         }}
       >
@@ -26,8 +26,8 @@ export default function OpengraphImage() {
             width: 140,
             height: 140,
             borderRadius: 28,
-            background: "#29456e",
-            color: "#ffffff",
+            background: "#92b57e",
+            color: "#0a0f08",
             fontSize: 84,
             fontWeight: 800,
           }}
@@ -40,11 +40,11 @@ export default function OpengraphImage() {
             marginTop: 40,
             fontSize: 64,
             fontWeight: 800,
-            color: "#14181f",
+            color: "#e9e7e0",
             letterSpacing: -1,
           }}
         >
-          Geopolitics<span style={{ color: "#29456e" }}>Hub</span>
+          Geopolitics<span style={{ color: "#92b57e" }}>Hub</span>
         </div>
         <div
           style={{
@@ -52,7 +52,7 @@ export default function OpengraphImage() {
             marginTop: 20,
             fontSize: 28,
             fontWeight: 500,
-            color: "#5a6472",
+            color: "#8b9086",
           }}
         >
           Geopolitics, simplified.

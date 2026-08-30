@@ -5,6 +5,8 @@ import { news } from "@/data/news";
 import { NewsCategory } from "@/lib/types";
 import { RelatedTerms } from "@/components/RelatedTerms";
 import { cn } from "@/lib/cn";
+import { CoverflowCarousel } from "@/components/ui/coverflow-carousel";
+import { allNewsSlides } from "@/lib/cardSlides";
 
 const CATEGORIES: NewsCategory[] = [
   "India",
@@ -22,6 +24,7 @@ const CATEGORIES: NewsCategory[] = [
 
 export function NewsExplorer() {
   const [category, setCategory] = useState<NewsCategory | "All">("All");
+  const slides = useMemo(() => allNewsSlides(), []);
 
   const filtered = useMemo(() => {
     return news.filter((n) => category === "All" || n.category === category);
@@ -34,7 +37,14 @@ export function NewsExplorer() {
 
   return (
     <div>
-      <div className="rounded-2xl border border-gold/40 bg-gold-soft px-4 py-3 text-xs text-foreground/80">
+      <p className="text-xs font-semibold uppercase tracking-widest text-muted">
+        Swipe through all {slides.length} stories — tap a card to open its context
+      </p>
+      <div className="mt-4">
+        <CoverflowCarousel slides={slides} showCaption showNavigation />
+      </div>
+
+      <div className="mt-14 rounded-2xl border border-gold/40 bg-gold-soft px-4 py-3 text-xs text-foreground/80">
         These are hand-curated <strong>sample</strong> stories illustrating how news links back to the dictionary and trade
         database — not a live feed. Live news ingestion is planned for Phase 2.
       </div>
@@ -97,7 +107,7 @@ function FilterChip({ label, active, onClick }: { label: string; active: boolean
       onClick={onClick}
       className={cn(
         "rounded-full border px-3.5 py-1.5 text-xs font-medium",
-        active ? "border-accent bg-accent text-white" : "border-border bg-surface text-foreground/80 hover:border-accent hover:text-accent"
+        active ? "border-accent bg-accent text-accent-ink" : "border-border bg-surface text-foreground/80 hover:border-accent hover:text-accent"
       )}
     >
       {label}
