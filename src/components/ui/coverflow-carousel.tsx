@@ -338,7 +338,10 @@ export function CoverflowCarousel({
                   src={slide.src}
                   alt={slide.alt}
                   draggable={false}
-                  className="h-full w-full select-none object-cover transition duration-500 ease-out"
+                  className={cn(
+                    "h-full w-full select-none object-cover transition duration-500 ease-out",
+                    !isActive && "brightness-[0.6] saturate-[0.7]",
+                  )}
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-accent-soft via-surface to-background px-4 text-center">
@@ -371,7 +374,8 @@ export function CoverflowCarousel({
                   aria-roledescription="slide"
                   aria-label={`${index + 1} of ${count}`}
                   className={cn(
-                    "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_20px_45px_-20px_rgba(20,25,15,0.45)] will-change-transform",
+                    "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl border bg-surface will-change-transform transition-[border-color] duration-300",
+                    isActive ? "border-accent/40" : "border-border",
                     cardClassName,
                   )}
                   style={{ width: "var(--cf-card)" }}

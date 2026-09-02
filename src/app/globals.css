@@ -2,28 +2,30 @@
 @import "tw-animate-css";
 
 :root {
-  --background: #f2f4ee;
-  --surface: rgba(255, 255, 255, 0.55);
-  --surface-raised: rgba(255, 255, 255, 0.78);
-  --foreground: #1b1e17;
-  --muted: #666d5d;
-  --border: rgba(22, 27, 16, 0.09);
-  --accent: #3d7a45;
-  --accent-soft: rgba(61, 122, 69, 0.11);
-  --accent-ink: #f6fbf1;
-  --alert: #b85c33;
-  --alert-soft: rgba(184, 92, 51, 0.11);
-  --gold: #a17b2e;
-  --gold-soft: rgba(161, 123, 46, 0.11);
+  /* "Shadowy nature black" — a deep, warm charcoal (not flat #000) with a
+     faint green undertone, so it reads as dusk-forest rather than a screen. */
+  --background: #0e100c;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-raised: rgba(255, 255, 255, 0.09);
+  --foreground: #edf0e7;
+  --muted: #9aa392;
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #86cf70;
+  --accent-soft: rgba(134, 207, 112, 0.14);
+  --accent-ink: #0c1509;
+  --alert: #e59a68;
+  --alert-soft: rgba(229, 154, 104, 0.14);
+  --gold: #dfb96a;
+  --gold-soft: rgba(223, 185, 106, 0.14);
 
-  --status-inforce: #3d7a45;
-  --status-inforce-bg: rgba(61, 122, 69, 0.11);
-  --status-negotiation: #a17b2e;
-  --status-negotiation-bg: rgba(161, 123, 46, 0.11);
-  --status-signed: #3f6c9c;
-  --status-signed-bg: rgba(63, 108, 156, 0.11);
-  --status-proposed: #666d5d;
-  --status-proposed-bg: rgba(102, 109, 93, 0.09);
+  --status-inforce: #86cf70;
+  --status-inforce-bg: rgba(134, 207, 112, 0.14);
+  --status-negotiation: #dfb96a;
+  --status-negotiation-bg: rgba(223, 185, 106, 0.14);
+  --status-signed: #7ea8d8;
+  --status-signed-bg: rgba(126, 168, 216, 0.14);
+  --status-proposed: #9aa392;
+  --status-proposed-bg: rgba(154, 163, 146, 0.1);
 }
 
 @theme inline {
@@ -45,9 +47,10 @@
 
 body {
   background:
-    radial-gradient(760px 480px at 10% -10%, rgba(61, 122, 69, 0.12), transparent 60%),
-    radial-gradient(680px 440px at 95% 5%, rgba(161, 123, 46, 0.10), transparent 60%),
-    radial-gradient(820px 520px at 45% 105%, rgba(63, 108, 156, 0.08), transparent 60%),
+    radial-gradient(900px 560px at 12% -12%, rgba(134, 207, 112, 0.14), transparent 62%),
+    radial-gradient(760px 480px at 96% 4%, rgba(223, 185, 106, 0.09), transparent 60%),
+    radial-gradient(900px 560px at 40% 108%, rgba(126, 168, 216, 0.09), transparent 62%),
+    radial-gradient(1400px 900px at 50% 0%, rgba(255, 255, 255, 0.04), transparent 70%),
     var(--background);
   background-attachment: fixed;
   color: var(--foreground);
@@ -62,13 +65,16 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Liquid-glass panels: every surface tone gets a frosted, translucent treatment
-   so cards/nav/footer read as glass floating over the page's soft gradient. */
+/* Liquid-glass panels: a lighter, translucent film lifted off the dark
+   canvas — blurred + saturated backdrop, a hairline specular highlight
+   along the top edge, and a soft deep dropshadow for depth. This is what
+   makes nav/cards/footer read as frosted glass rather than flat panels. */
 .bg-surface,
 .bg-surface-raised {
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 12px 32px -16px rgba(20, 25, 15, 0.16);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 24px 60px -24px rgba(0, 0, 0, 0.75);
 }
