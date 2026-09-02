@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Camera, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -10,7 +11,8 @@ const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
 export interface CoverflowSlide {
-  src: string;
+  /** Omit to show a blank "photo coming soon" frame instead of a broken image. */
+  src?: string;
   alt: string;
   title?: string;
   subtitle?: string;
@@ -79,7 +81,15 @@ export function CoverflowCarousel({
     v: number;
     t: number;
   } | null>(null);
+  /** Set once a pointer session moves past a small threshold, so a click
+      handler fired after a drag-release can tell a swipe from a tap. */
+  const dragMovedRef = React.useRef(false);
+  /** Card the pointer went down on. Pointer capture retargets the resulting
+      "click" to the frame itself, so this is how the frame's click handler
+      knows which card a tap was meant for. */
+  const pressedIndexRef = React.useRef<number | null>(null);
 
+  const router = useRouter();
   const [selected, setSelected] = React.useState(0);
 
   /** Nearest whole card, folded back into 0..count-1. */
@@ -180,6 +190,20 @@ export function CoverflowCarousel({
     }
     event.currentTarget.setPointerCapture(event.pointerId);
     targetRef.current = posRef.current;
+    dragMovedRef.current = false;
+    // Tilted cards sit in a shared preserve-3d + z-index context, where
+    // elementFromPoint-based hit-testing (what closest() relies on) is
+    // unreliable in Chromium — it can miss a rotated card across its whole
+    // rendered area. Work out the pressed card from click geometry instead,
+    // using the same offset math paint() uses to place each card.
+    const pitch = widthRef.current * (1 + gap);
+    if (pitch) {
+      const centerX = event.currentTarget.getBoundingClientRect().left + event.currentTarget.getBoundingClientRect().width / 2;
+      const rawOffset = (event.clientX - centerX) / pitch;
+      pressedIndexRef.current = indexAt(posRef.current + rawOffset);
+    } else {
+      pressedIndexRef.current = null;
+    }
     dragRef.current = {
       id: event.pointerId,
       x: event.clientX,
@@ -195,6 +219,8 @@ export function CoverflowCarousel({
 
     const pitch = widthRef.current * (1 + gap);
     if (!pitch) return;
+
+    if (Math.abs(event.clientX - drag.x) > 4) dragMovedRef.current = true;
 
     const now = performance.now();
     const previous = posRef.current;
@@ -215,6 +241,24 @@ export function CoverflowCarousel({
     // Let a flick carry, but never more than two cards.
     const carried = Math.max(-2, Math.min(2, drag.v * 0.18));
     settle(clamp(Math.round(posRef.current + carried)));
+  };
+
+  // A captured pointer's "click" is retargeted to the element that captured
+  // it (the frame), so a card's own onClick never fires for a real mouse or
+  // touch tap — only for keyboard activation, where target stays the card.
+  // This is the real handler for pointer taps; it reads back which card the
+  // press started on and reproduces the same tap-vs-drag guard.
+  const onFrameClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.target !== frameRef.current) return;
+    if (dragMovedRef.current) return;
+    const index = pressedIndexRef.current;
+    if (index === null) return;
+    if (index === selected) {
+      const href = slides[index]?.href;
+      if (href) router.push(href);
+    } else {
+      goTo(index);
+    }
   };
 
   // Card width drives pitch, depth and perspective, so it is the only thing
@@ -261,6 +305,7 @@ export function CoverflowCarousel({
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
+          onClick={onFrameClick}
           onKeyDown={(event) => {
             if (event.key === "ArrowLeft") {
               event.preventDefault();
@@ -285,30 +330,74 @@ export function CoverflowCarousel({
               transformStyle: "preserve-3d",
             }}
           >
-            {slides.map((slide, index) => (
-              <div
-                key={index}
-                ref={(node) => {
-                  cardRefs.current[index] = node;
-                }}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index + 1} of ${count}`}
-                className={cn(
-                  "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_12px_40px_rgba(0,0,0,0.55)] will-change-transform",
-                  cardClassName,
-                )}
-                style={{ width: "var(--cf-card)" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+            {slides.map((slide, index) => {
+              const isActive = index === selected;
+              const media = slide.src ? (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={slide.src}
                   alt={slide.alt}
                   draggable={false}
-                  className="h-full w-full select-none object-cover grayscale transition duration-500 ease-out hover:grayscale-0"
+                  className="h-full w-full select-none object-cover transition duration-500 ease-out"
                 />
-              </div>
-            ))}
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-accent-soft via-surface to-background px-4 text-center">
+                  <Camera className="h-6 w-6 text-muted/50" aria-hidden="true" />
+                  <span className="line-clamp-2 text-[11px] font-medium leading-snug text-muted/70">
+                    {slide.title ?? slide.alt}
+                  </span>
+                </div>
+              );
+
+              const handleCardClick = (event: React.MouseEvent) => {
+                if (dragMovedRef.current) {
+                  event.preventDefault();
+                  return;
+                }
+                if (!isActive) {
+                  event.preventDefault();
+                  goTo(index);
+                }
+              };
+
+              return (
+                <div
+                  key={index}
+                  ref={(node) => {
+                    cardRefs.current[index] = node;
+                  }}
+                  data-card-index={index}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${count}`}
+                  className={cn(
+                    "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_20px_45px_-20px_rgba(20,25,15,0.45)] will-change-transform",
+                    cardClassName,
+                  )}
+                  style={{ width: "var(--cf-card)" }}
+                >
+                  {isActive && slide.href ? (
+                    <Link
+                      href={slide.href}
+                      onClick={handleCardClick}
+                      aria-label={slide.alt}
+                      className="block h-full w-full"
+                    >
+                      {media}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleCardClick}
+                      aria-label={isActive ? slide.alt : `Bring ${slide.alt} to centre`}
+                      className="block h-full w-full cursor-pointer text-left"
+                    >
+                      {media}
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 

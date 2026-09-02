@@ -39,7 +39,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-surface">
         <div
-          className="pointer-events-none absolute -right-16 -top-16 opacity-[0.18] sm:-right-10 sm:top-1/2 sm:-translate-y-1/2 sm:opacity-25"
+          className="pointer-events-none absolute -right-16 -top-16 opacity-40 sm:-right-10 sm:top-1/2 sm:-translate-y-1/2 sm:opacity-60"
           aria-hidden="true"
         >
           <Globe size="340px" />

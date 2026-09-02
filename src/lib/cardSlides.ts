@@ -5,41 +5,14 @@ import { initiatives } from "@/data/initiatives";
 import { tradeAgreements } from "@/data/tradeAgreements";
 import { news } from "@/data/news";
 import { sdgs } from "@/data/sdgs";
-import { coverImage, flagImage } from "@/lib/media";
 
-/** Only real, single-flag nation-states get a flag cover; groupings (ASEAN, EU, Africa…) fall back to a seeded photo. */
-const COUNTRY_ISO2: Record<string, string> = {
-  pakistan: "pk",
-  china: "cn",
-  bangladesh: "bd",
-  nepal: "np",
-  bhutan: "bt",
-  "sri-lanka": "lk",
-  myanmar: "mm",
-  maldives: "mv",
-  usa: "us",
-  japan: "jp",
-  australia: "au",
-  uae: "ae",
-  "saudi-arabia": "sa",
-  israel: "il",
-  iran: "ir",
-  uk: "gb",
-  france: "fr",
-  germany: "de",
-  russia: "ru",
-};
-
-function countryImage(slug: string): string {
-  const iso2 = COUNTRY_ISO2[slug];
-  return iso2 ? flagImage(iso2) : coverImage(`country-${slug}`);
-}
+// `src` is left unset everywhere below — cards render a blank "photo coming
+// soon" frame until real photography is dropped in per slide.
 
 export function countrySlide(slug: string): CoverflowSlide {
   const country = getCountryBySlug(slug)!;
   return {
-    src: countryImage(slug),
-    alt: `${country.name}`,
+    alt: country.name,
     title: country.name,
     subtitle: country.region,
     href: `/india/${country.slug}`,
@@ -53,7 +26,6 @@ export function countrySlide(slug: string): CoverflowSlide {
 export function orgSlide(slug: string): CoverflowSlide {
   const org = organisations.find((o) => o.slug === slug)!;
   return {
-    src: coverImage(`org-${slug}`),
     alt: org.name,
     title: org.name,
     subtitle: org.category,
@@ -68,7 +40,6 @@ export function orgSlide(slug: string): CoverflowSlide {
 export function initiativeSlide(slug: string): CoverflowSlide {
   const initiative = initiatives.find((i) => i.slug === slug)!;
   return {
-    src: coverImage(`initiative-${slug}`),
     alt: initiative.name,
     title: initiative.name,
     subtitle: initiative.category,
@@ -80,7 +51,6 @@ export function initiativeSlide(slug: string): CoverflowSlide {
 export function agreementSlide(slug: string): CoverflowSlide {
   const agreement = tradeAgreements.find((a) => a.slug === slug)!;
   return {
-    src: coverImage(`trade-${slug}`),
     alt: agreement.name,
     title: agreement.name,
     subtitle: agreement.type,
@@ -95,7 +65,6 @@ export function agreementSlide(slug: string): CoverflowSlide {
 export function newsSlide(slug: string): CoverflowSlide {
   const item = news.find((n) => n.slug === slug)!;
   return {
-    src: coverImage(`news-${slug}`),
     alt: item.headline,
     title: item.headline,
     subtitle: item.category,
@@ -107,7 +76,6 @@ export function newsSlide(slug: string): CoverflowSlide {
 export function sdgSlide(number: number): CoverflowSlide {
   const goal = sdgs.find((s) => s.number === number)!;
   return {
-    src: coverImage(`sdg-${number}`),
     alt: goal.name,
     title: `${goal.number}. ${goal.name}`,
     subtitle: `${goal.keyTargets.length} key targets`,
