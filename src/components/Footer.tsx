@@ -41,11 +41,9 @@ export function Footer() {
             ]}
           />
           <FooterColumn
-            title="MBA Mode"
+            title="More"
             links={[
-              { label: "GD Prep", href: "/mba-mode?mode=GD+Prep" },
-              { label: "PI Prep", href: "/mba-mode?mode=PI+Prep" },
-              { label: "Business Awareness", href: "/mba-mode?mode=Business+Awareness" },
+              { label: "Global Search", href: "/search" },
               { label: "About", href: "/about" },
             ]}
           />

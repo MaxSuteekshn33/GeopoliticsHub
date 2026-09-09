@@ -10,7 +10,6 @@ import { tradeAgreements } from "@/data/tradeAgreements";
 import { organisations } from "@/data/organisations";
 import { initiatives } from "@/data/initiatives";
 import { news } from "@/data/news";
-import { mbaTopics } from "@/data/mbaTopics";
 import { countryGroups } from "@/data/countries";
 import { homeHighlights } from "@/data/homeHighlights";
 
@@ -21,7 +20,6 @@ const START_HERE_STEPS = [
   { step: 4, label: "Learn global organisations and alliances", href: "/organisations" },
   { step: 5, label: "Understand India's major strategic initiatives", href: "/initiatives" },
   { step: 6, label: "Follow current geopolitical developments", href: "/news" },
-  { step: 7, label: "Prepare for GD/PI discussions", href: "/mba-mode" },
 ];
 
 const POPULAR_TERM_SLUGS = ["fta", "cepa", "strategic-autonomy", "chokepoint", "de-risking", "global-south", "quad", "china-plus-one"];
@@ -92,7 +90,7 @@ export default function HomePage() {
 
       {/* Start Here */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <SectionHeading eyebrow="New here?" title="Start Here" description="A guided path from zero to GD/PI-ready, one step at a time." />
+        <SectionHeading eyebrow="New here?" title="Start Here" description="A guided path from zero to well-informed, one step at a time." />
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {START_HERE_STEPS.map((s) => (
             <Link
@@ -214,20 +212,6 @@ export default function HomePage() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* MBA Placement Mode */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <SectionHeading eyebrow="Differentiator" title="MBA Placement Mode" description="Interview-ready cards: 30s and 60s answers, GD/PI questions, and 3 numbers to remember." cta={{ label: "Open MBA Mode", href: "/mba-mode" }} />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {mbaTopics.slice(0, 3).map((t) => (
-            <Link key={t.slug} href={`/mba-mode#${t.slug}`} className="rounded-2xl border border-border bg-surface p-5 hover:border-accent">
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent">Today&apos;s Topic</p>
-              <p className="mt-1 text-sm font-semibold text-foreground">{t.title}</p>
-              <p className="mt-2 line-clamp-3 text-xs text-foreground/70">{t.thirtySecond}</p>
-            </Link>
-          ))}
         </div>
       </section>
 

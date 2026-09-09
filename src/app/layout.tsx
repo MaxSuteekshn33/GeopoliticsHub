@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | GeopoliticsHub",
   },
   description:
-    "Understand the terms, trade agreements, organisations and events shaping the world — a geopolitics dictionary, India trade database, news intelligence and MBA placement prep platform in one place.",
+    "Understand the terms, trade agreements, organisations and events shaping the world — a geopolitics dictionary, India trade database and news intelligence platform, built for anyone curious about the world.",
   openGraph: {
     title: "GeopoliticsHub — Geopolitics, Simplified",
     description:

@@ -14,7 +14,7 @@ export default function LearnPage() {
       <PageHeader
         eyebrow="Module 01"
         title="Geopolitics Dictionary"
-        description="Learn the terminology frequently used in international affairs — each term includes a one-line MBA-ready explanation, why it matters, and the India angle."
+        description="Learn the terminology frequently used in international affairs — each term includes a plain-English explanation, why it matters, and the India angle."
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
